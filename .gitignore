@@ -1,5 +1,9 @@
 venv/
-__pycahce__/
+<<<<<<< HEAD
+__pycache__/
+=======
+__pycache__/
+>>>>>>> 956baf2 (Added the Transaction and Category)
 *.pyc
 .env
 db.sqlite3
