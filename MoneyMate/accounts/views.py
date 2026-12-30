@@ -5,6 +5,20 @@ from django.contrib.auth.models import User
 from django.views.decorators.csrf import csrf_exempt
 from django.contrib.auth import authenticate, login
 from django.contrib.auth import logout
+from django.contrib.auth.decorators import login_required
+
+
+def register_page(request):
+    return render(request, 'register.html')
+
+
+def login_page(request):
+    return render(request, 'login.html')
+
+
+@login_required(login_url='/login/')
+def dashboard_page(request):
+    return render(request, 'dashboard.html')
 
 @csrf_exempt
 def register(request):

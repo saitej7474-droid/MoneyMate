@@ -1,0 +1,27 @@
+ {accounts => MoneyMate/accounts}/__init__.py       |  0
+ {accounts => MoneyMate/accounts}/admin.py          |  0
+ {accounts => MoneyMate/accounts}/apps.py           |  0
+ .../accounts}/migrations/__init__.py               |  0
+ {accounts => MoneyMate/accounts}/models.py         |  0
+ {accounts => MoneyMate/accounts}/tests.py          |  0
+ MoneyMate/accounts/urls.py                         |  8 [32m+++[m
+ MoneyMate/accounts/views.py                        | 58 [32m++++++++++++++++++++++[m
+ {categories => MoneyMate/categories}/__init__.py   |  0
+ {transactions => MoneyMate/categories}/admin.py    |  2 [32m+[m[31m-[m
+ {categories => MoneyMate/categories}/apps.py       |  0
+ .../categories}/migrations/0001_initial.py         |  0
+ .../categories}/migrations/__init__.py             |  0
+ {categories => MoneyMate/categories}/models.py     |  0
+ {categories => MoneyMate/categories}/tests.py      |  0
+ {accounts => MoneyMate/categories}/views.py        |  0
+ .../transactions}/__init__.py                      |  0
+ {categories => MoneyMate/transactions}/admin.py    |  0
+ {transactions => MoneyMate/transactions}/apps.py   |  0
+ .../transactions}/migrations/0001_initial.py       |  0
+ .../0002_alter_transactions_transaction_type.py    |  0
+ .../transactions}/migrations/__init__.py           |  0
+ {transactions => MoneyMate/transactions}/models.py |  0
+ {transactions => MoneyMate/transactions}/tests.py  |  0
+ {categories => MoneyMate/transactions}/views.py    |  0
+ transactions/views.py                              |  3 [31m--[m
+ 26 files changed, 67 insertions(+), 4 deletions(-)

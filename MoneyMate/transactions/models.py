@@ -6,11 +6,11 @@ class TransactionType(models.TextChoices):
     Expense = 'expense','Expense'
 
 
-class Transactions(models.Model):
+class Transaction(models.Model):
 
 
     user = models.ForeignKey(User,on_delete=models.CASCADE)
-    Category = models.ForeignKey(Category,on_delete = models.PROTECT)
+    category = models.ForeignKey(Category,on_delete = models.PROTECT)
     amount = models.DecimalField(max_digits=10, decimal_places=2)
     transaction_type = models.CharField(max_length =10,choices =TransactionType.choices )
     description = models.TextField()

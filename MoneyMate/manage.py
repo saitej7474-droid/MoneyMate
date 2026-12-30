@@ -11,7 +11,7 @@ def main():
     project_root = project_dir.parent
     sys.path.insert(0, str(project_dir))
     sys.path.append(str(project_root))
-    os.environ.setdefault('DJANGO_SETTINGS_MODULE', 'Finance.settings')
+    os.environ['DJANGO_SETTINGS_MODULE'] = 'Finance.settings'
     try:
         from django.core.management import execute_from_command_line
     except ImportError as exc:

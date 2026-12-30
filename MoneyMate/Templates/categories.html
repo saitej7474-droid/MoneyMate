@@ -1,0 +1,118 @@
+
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Categories | MoneyMate{% endblock %}
+
+{% block content %}
+
+<div class="dashboard-container">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+
+        <h2 class="logo">Money<span>Mate</span></h2>
+
+        <nav>
+            <a href="/dashboard/">Dashboard</a>
+            <a href="/transactions/">Transactions</a>
+            <a href="/categories/" class="active">Categories</a>
+        </nav>
+
+        <button id="logoutBtn" class="logout-btn">
+            Logout
+        </button>
+
+    </aside>
+
+    <!-- Main Content -->
+    <main class="main-content">
+
+        <header class="dashboard-header">
+            <div>
+                <h1>Categories</h1>
+                <p>Manage your income and expense categories.</p>
+            </div>
+        </header>
+
+        <!-- Category Form -->
+        <section class="transactions-section">
+
+            <h2 id="formTitle">Add Category</h2>
+
+            <form id="categoryForm">
+                <form id="categoryForm">
+                    {% csrf_token %}  
+
+                <input type="hidden" id="categoryId">
+
+                <div class="form-group">
+                    <label for="categoryName">Category Name</label>
+                    <input
+                        type="text"
+                        id="categoryName"
+                        placeholder="Enter category name"
+                        required
+                    >
+                </div>
+
+                <div class="form-group">
+                    <label for="categoryType">Category Type</label>
+
+                    <select id="categoryType" required>
+                        <option value="">Select type</option>
+                        <option value="income">Income</option>
+                        <option value="expense">Expense</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn-primary" id="submitBtn">
+                    Add Category
+                </button>
+
+                <button type="button" id="cancelEditBtn" hidden>
+                    Cancel Edit
+                </button>
+
+                <p id="categoryMessage" class="message"></p>
+
+            </form>
+
+        </section>
+
+        <!-- Categories Table -->
+        <section class="transactions-section" style="margin-top: 30px;">
+
+            <h2>My Categories</h2>
+
+            <div class="table-container">
+
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Category Name</th>
+                            <th>Category Type</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="categoriesTable">
+                        <tr>
+                            <td colspan="3">Loading categories...</td>
+                        </tr>
+                    </tbody>
+                </table>
+
+            </div>
+
+        </section>
+
+    </main>
+
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script src="{% static 'js/categories.js' %}"></script>
+{% endblock %}

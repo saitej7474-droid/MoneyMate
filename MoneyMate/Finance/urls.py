@@ -14,8 +14,31 @@ Including another URLconf
     1. Import the include() function: from django.urls import include, path
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
-from django.urls import path, include
+from django.contrib import admin
+from django.urls import include, path
+from django.http import HttpResponse
+from accounts import views as account_views
+from django.views.generic import TemplateView
+
+
+def favicon(request):
+    svg = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="12" fill="#2f80ed"/><path d="M14 46V18h8l10 15 10-15h8v28h-8V31L32 45 22 31v15z" fill="#fff"/></svg>'
+    return HttpResponse(svg, content_type='image/svg+xml')
+
 
 urlpatterns = [
+    path('admin/', admin.site.urls),
+    path('register/', account_views.register_page, name='register_page'),
+    path('login/', account_views.login_page, name='login_page'),
+    path('dashboard/', account_views.dashboard_page, name='dashboard_page'),
+    path('favicon.ico', favicon),
     path('api/', include('accounts.urls')),
+    path('api/categories/', include('categories.urls')),
+    path('api/transactions/', include('transactions.urls')),
+    path('transactions/', TemplateView.as_view(
+    template_name='transactions.html'
+), name='transactions_page'),
+    path('categories/', TemplateView.as_view(
+        template_name='categories.html'
+    ), name='categories_page'),
 ]
